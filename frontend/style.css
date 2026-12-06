@@ -84,3 +84,101 @@ body {
     object-fit: cover;
     object-position: center;
 }
+
+section,
+footer {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+footer {
+    text-align: center;
+    background-color: #b42525a1;
+    color: white;
+}
+
+.technology-section {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.technology-section h4 {
+    flex: 0 0 180px;
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.technology2 p:first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .technology-section {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+.faq-content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+}
+
+.faq-content h2 {
+    margin: 0 0 24px;
+}
+
+.faq-list {
+    display: grid;
+    gap: 14px;
+}
+
+.faq-item {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "\203A";
+    color: #b5121b;
+    font-size: 1.5rem;
+}
+
+.faq-item[open] summary::after {
+    content: "\2304";
+}
+
+.faq-answer {
+    padding: 0 20px 16px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.faq-answer p {
+    margin: 14px 0 0;
+}
+.campus-overview {
+    margin-bottom: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ccc;
+}

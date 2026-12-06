@@ -1,6 +1,8 @@
 # UH Sugar Land Student Center Web App
 //
 I use ChatGPT to add a decortive Search bar. This search bar is non-functional and is only for display.
+I use ChatGPT to have a two column orginization for my Technology section then I copy and pasted the section for Nursing and Education respectfully.
+I used ChatGPT to ensure that I don't have two icons showing up with my dropdown menu
 ## Project structure
 
 ```text
