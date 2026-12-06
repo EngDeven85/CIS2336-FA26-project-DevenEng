@@ -25,6 +25,18 @@ body {
     color: var(--surface);
 }
 
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-lockup img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
 .topbar h1 {
     margin: 0;
 }
@@ -351,6 +363,72 @@ footer {
     padding: 10px 16px;
 }
 
+.developer-menu-wrap {
+    position: relative;
+    display: flex;
+}
+
+.developer-menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 0;
+    background-color: transparent;
+    color: var(--surface);
+    font: inherit;
+    cursor: pointer;
+}
+
+.developer-menu-toggle:hover,
+.developer-menu-toggle:focus-visible {
+    background-color: #444;
+}
+
+.developer-menu-toggle.active {
+    background-color: var(--brand-red);
+    font-weight: 700;
+}
+
+.developer-menu {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    display: grid;
+    min-width: 220px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--surface);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.developer-menu[hidden] {
+    display: none;
+}
+
+.developer-menu a {
+    padding: 10px 12px;
+    color: #222;
+    text-decoration: none;
+}
+
+.developer-menu a:hover,
+.developer-menu a:focus-visible {
+    background-color: #f2f2f2;
+}
+.developer-link-section {
+    width: min(700px, calc(100% - 48px));
+    margin: 24px auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.developer-link-section h2 {
+    margin-top: 0;
+}
 .developer-contact-content {
     width: min(700px, calc(100% - 48px));
     margin: 48px auto;

@@ -37,7 +37,10 @@
 </head>
 <body>
     <header class="topbar">
-        <h1>Sugarland</h1>
+        <div class="brand-lockup">
+            <img src="../Images/RS1273_error-black.png" alt="">
+            <h1>SugarLand</h1>
+        </div>
         <div class="search-display" aria-label="Search bar, display only">
             <span>Search...</span>
             <button type="button" aria-label="Search">&#128269;</button>
@@ -49,15 +52,33 @@
         <a href="FAQ.html">FAQ</a>
         <a href="Roombooking.html">Book a Room</a>
         <a href="Reference.html">Reference</a>
-        <a class="active" href="DeveloperContact.html">Developer Contact</a>
+        <div class="developer-menu-wrap">
+            <button id="developer-menu-toggle" class="developer-menu-toggle active" type="button" aria-expanded="false" aria-controls="developer-menu">Developer Contact <span aria-hidden="true">&#9662;</span></button>
+            <div id="developer-menu" class="developer-menu" hidden>
+                <a href="#developer-contact">Developer Contact</a>
+                <a href="#social-media">Social Media</a>
+                <a href="#blog-forum">Blog/Forum</a>
+            </div>
+        </div>
     </nav>
 
-    <main class="developer-contact-content">
+
+    <main id="developer-contact" class="developer-contact-content">
         <h2>Developer Contact</h2>
         <p><strong>Name:</strong> Deven Eng</p>
         <p><strong>UH Email:</strong> dteng@cougarnet.uh.edu</p>
         <p><strong>Class</strong> CIS2336 Web Application</p>
     </main>
+    <section id="social-media" class="developer-link-section">
+        <h2>Social Media</h2>
+        <p>Social media links coming soon.</p>
+    </section>
+
+    <section id="blog-forum" class="developer-link-section">
+        <h2>Blog/Forum</h2>
+        <p>Blog and forum links coming soon.</p>
+    </section>
+
     <!--Multi-media pt.1 RickRoll video-->
     <section class="developer-video" aria-labelledby="developer-video-title">
         <h2 id="developer-video-title">Video for Fun</h2>
@@ -70,6 +91,23 @@
         <p>&copy; 2026 FA26 Project Final DevenEng. All rights reserved.</p>
         <p>Contact us at: <a href="mailto:SugarLandUH@test.com">SugarLandUH@test.com</a></p>
     </footer>
+    <script>
+        const menuToggle = document.getElementById("developer-menu-toggle");
+        const developerMenu = document.getElementById("developer-menu");
+
+        menuToggle.addEventListener("click", function () {
+            const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+            developerMenu.hidden = isExpanded;
+        });
+
+        developerMenu.addEventListener("click", function (event) {
+            if (event.target.closest("a")) {
+                menuToggle.setAttribute("aria-expanded", "false");
+                developerMenu.hidden = true;
+            }
+        });
+    </script>
     <!--Multi-media pt.2 RickRoll video script-->
     <script>
         window.onYouTubeIframeAPIReady = function () {
