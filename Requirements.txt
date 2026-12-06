@@ -1,0 +1,14 @@
+Project Specifications & Requirements
+Front-End 
+Design and implement a homepage with a navigation menu. Implement a dynamic menu display using JavaScript. Add a section titled "Developer Contact" that displays your name and your UH email address. 
+
+Design and implement a FAQ page (5 FAQ items) that open up via collapsible.
+
+Develop a simple room booking form page (5 rooms) with validation checks for each room's availability (will be handled by the backend later). The form should follow best practices for validating form fields.
+
+Design and implement a reference page. For this web app development project, AI tools may be used only if you display your AI prompts on this reference webpage. Your prompts help demonstrate your reasoning and development process. Copying and pasting AI-generated code without providing your prompts may be treated as improper use.
+The website should integrate multimedia elements like images or videos (hosted remotely and embedded—you don't have to create the video). It should also follow best practices for User Interface design.
+Back-End
+Set up a basic backend service using Node.js and Express.
+
+Handle GET and POST requests processing the room booking form data (e.g., room's availability validation, return a confirmation or decline after form submission). Booked room information is stored in a JavaScript object on the backend - not permanent.

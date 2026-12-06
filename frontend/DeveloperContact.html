@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Contact | Sugarland</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .developer-video {
+            max-width: 850px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .developer-video h2 {
+            text-align: center;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        #developer-video-player,
+        #developer-video-player iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+
+</head>
+<body>
+    <header class="topbar">
+        <h1>Sugarland</h1>
+        <div class="search-display" aria-label="Search bar, display only">
+            <span>Search...</span>
+            <button type="button" aria-label="Search">&#128269;</button>
+        </div>
+    </header>
+
+    <nav class="topnav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="FAQ.html">FAQ</a>
+        <a href="Roombooking.html">Book a Room</a>
+        <a href="Reference.html">Reference</a>
+        <a class="active" href="DeveloperContact.html">Developer Contact</a>
+    </nav>
+
+    <main class="developer-contact-content">
+        <h2>Developer Contact</h2>
+        <p><strong>Name:</strong> Deven Eng</p>
+        <p><strong>UH Email:</strong> dteng@cougarnet.uh.edu</p>
+        <p><strong>Class</strong> CIS2336 Web Application</p>
+    </main>
+    <section class="developer-video" aria-labelledby="developer-video-title">
+        <h2 id="developer-video-title">Video for Fun</h2>
+        <div class="video-frame">
+            <div id="developer-video-player" aria-label="YouTube video player"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FA26 Project Final DevenEng. All rights reserved.</p>
+        <p>Contact us at: <a href="mailto:SugarLandUH@test.com">SugarLandUH@test.com</a></p>
+    </footer>
+    <script>
+        window.onYouTubeIframeAPIReady = function () {
+            new YT.Player("developer-video-player", {
+                videoId: "dQw4w9WgXcQ",
+                playerVars: {
+                    playsinline: 1
+                },
+                events: {
+                    onReady: function (event) {
+                        event.target.getIframe().title = "Featured Sugarland video";
+                        event.target.setVolume(10);
+                    }
+                }
+            });
+        };
+    </script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

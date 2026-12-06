@@ -1,3 +1,10 @@
+:root {
+    --brand-red: #b5121b;
+    --nav-dark: #222;
+    --surface: #fff;
+    --border: #ccc;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -14,8 +21,8 @@ body {
     gap: 20px;
     width: 100%;
     padding: 18px 24px;
-    background-color: #b5121b;
-    color: white;
+    background-color: var(--brand-red);
+    color: var(--surface);
 }
 
 .topbar h1 {
@@ -26,18 +33,34 @@ body {
     display: flex;
     gap: 4px;
     padding: 0 16px;
-    background-color: #222;
+    background-color: var(--nav-dark);
 }
 
 .topnav a {
     padding: 14px 16px;
-    color: white;
+    color: var(--surface);
     text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .topnav a:hover,
-.topnav a.active {
+.topnav a:focus-visible {
     background-color: #444;
+    transform: scale(1.05);
+}
+
+.topnav a:active {
+    transform: scale(1.05);
+}
+
+.topnav a.active {
+    background-color: var(--brand-red);
+    font-weight: 700;
+}
+
+.topnav a.active:hover,
+.topnav a.active:focus-visible {
+    background-color: #8f0e15;
 }
 
 .search-display {
@@ -47,7 +70,7 @@ body {
     min-height: 38px;
     padding-left: 12px;
     border-radius: 4px;
-    background-color: white;
+    background-color: var(--surface);
     color: #666;
 }
 
@@ -64,19 +87,6 @@ body {
     font-size: 16px;
 }
 
-@media (max-width: 480px) {
-    .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .search-display {
-        width: 100%;
-    }
-}
 .page-image {
     display: block;
     width: 100%;
@@ -87,14 +97,30 @@ body {
 
 section,
 footer {
-    padding-left: 24px;
     padding-right: 24px;
+    padding-left: 24px;
 }
 
 footer {
-    text-align: center;
     background-color: #b42525a1;
-    color: white;
+    color: var(--surface);
+    text-align: center;
+}
+
+.campus-overview {
+    margin-bottom: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+.developer-contact-home {
+    margin-top: 8px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.developer-contact-home h2 {
+    margin-top: 0;
 }
 
 .technology-section {
@@ -115,33 +141,46 @@ footer {
     margin-top: 0;
 }
 
-@media (max-width: 600px) {
-    .technology-section {
-        flex-direction: column;
-        gap: 8px;
-    }
-}
-
-.faq-content {
-    max-width: 960px;
+.faq-content,
+.reference-content {
     margin: 0 auto;
     padding: 36px 24px 48px;
 }
 
-.faq-content h2 {
+.faq-content {
+    max-width: 960px;
+}
+
+.reference-content {
+    max-width: 1000px;
+}
+
+.faq-content h2,
+.reference-content > h2 {
     margin: 0 0 24px;
 }
 
-.faq-list {
+.faq-list,
+.reference-list {
     display: grid;
     gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faq-item,
+.reference-card,
+.booking-box,
+.booking-result,
+.developer-contact-content {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
 }
 
 .faq-item {
     overflow: hidden;
-    border: 1px solid #ccc;
     border-radius: 10px;
-    background-color: white;
 }
 
 .faq-item summary {
@@ -160,8 +199,8 @@ footer {
 }
 
 .faq-item summary::after {
+    color: var(--brand-red);
     content: "\203A";
-    color: #b5121b;
     font-size: 1.5rem;
 }
 
@@ -177,20 +216,9 @@ footer {
 .faq-answer p {
     margin: 14px 0 0;
 }
-.campus-overview {
-    margin-bottom: 8px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #ccc;
-}
 
-.reference-content {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 36px 24px 48px;
-}
-
-.reference-content > h2 {
-    margin: 0 0 24px;
+.reference-list {
+    gap: 16px;
 }
 
 .reference-card {
@@ -198,15 +226,10 @@ footer {
     grid-template-columns: minmax(160px, 1fr) 2fr;
     gap: 24px;
     padding: 24px;
-    border: 1px solid #ccc;
     border-radius: 12px;
-    background-color: white;
 }
 
-.reference-title {
-    margin: 0;
-}
-
+.reference-title,
 .reference-body p {
     margin: 0;
 }
@@ -214,27 +237,13 @@ footer {
 .reference-body hr {
     margin: 20px 0 0;
     border: 0;
-    border-top: 1px solid #ccc;
-}
-
-@media (max-width: 600px) {
-    .reference-card {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-}
-.reference-list {
-    display: grid;
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    border-top: 1px solid var(--border);
 }
 
 .booking-main {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     min-height: 65vh;
     padding: 32px 24px;
 }
@@ -243,13 +252,17 @@ footer {
     width: min(600px, 100%);
     min-height: 320px;
     padding: 24px;
-    border: 1px solid #ccc;
     border-radius: 14px;
-    background-color: #fff;
     box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
 }
+
+.booking-box h2,
+.booking-result h2 {
+    margin-top: 0;
+}
+
 .booking-box h2 {
-    margin: 0 0 24px;
+    margin-bottom: 24px;
     text-align: center;
 }
 
@@ -275,6 +288,98 @@ footer {
 
 .booking-form input:focus,
 .booking-form select:focus {
-    border-color: #b5121b;
+    border-color: var(--brand-red);
     outline: 2px solid rgb(181 18 27 / 20%);
+}
+
+.booking-form button,
+.booking-return {
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--brand-red);
+    color: var(--surface);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.booking-form button {
+    min-height: 42px;
+    margin-top: 12px;
+    font: inherit;
+}
+
+.booking-form button:hover,
+.booking-return:hover {
+    background-color: #8f0e15;
+}
+
+.field-warning {
+    min-height: 0;
+    margin-top: -6px;
+    color: var(--brand-red);
+    font-size: 0.875rem;
+}
+
+.availability-status {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.availability-status:empty {
+    display: none;
+}
+
+.availability-status.available {
+    color: #176b2c;
+}
+
+.availability-status.unavailable {
+    color: var(--brand-red);
+}
+
+.booking-result {
+    width: min(700px, 100%);
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
+    text-align: center;
+}
+
+.booking-return {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+}
+
+.developer-contact-content {
+    width: min(700px, calc(100% - 48px));
+    margin: 48px auto;
+    padding: 28px;
+    border-radius: 12px;
+}
+
+.developer-contact-content h2 {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .technology-section {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .reference-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search-display {
+        width: 100%;
+    }
 }

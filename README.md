@@ -1,8 +1,5 @@
 # UH Sugar Land Student Center Web App
-//
-I use ChatGPT to add a decortive Search bar. This search bar is non-functional and is only for display.
-I use ChatGPT to have a two column orginization for my Technology section then I copy and pasted the section for Nursing and Education respectfully.
-I used ChatGPT to ensure that I don't have two icons showing up with my dropdown menu
+
 ## Project structure
 
 ```text
@@ -12,9 +9,14 @@ project-folder/
     ├── FAQ.html
     ├── roombooking.html
     ├── reference.html
+    ├── DeveloperContact.html
+    ├── RoomBookSuccess.html
+    ├── RoomBookFail.html
+    ├── style.css
 │   └── script.js
 ├── backend/
 │   └── app.js
+├── Images/
 ├── package.json
 └── README.md
 ```
@@ -30,5 +32,6 @@ npm install express path
 node backend/app.js
 
 ```
-Open http://localhost:8080  in a browser and test the interactive web app.
+Open http://localhost:8070  in a browser and test the interactive web app.
 
+Should Start on index.html and the topnav bar should navigate to all of the selections.

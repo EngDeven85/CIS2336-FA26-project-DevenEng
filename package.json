@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "name": "cis2336-fa26-project-deveneng",
+  "version": "1.0.0",
+  "description": "// I use ChatGPT to add a decortive Search bar. This search bar is non-functional and is only for display. I use ChatGPT to have a two column orginization for my Technology section then I copy and pasted the section for Nursing and Education respectfully. I used ChatGPT to ensure that I don't have two icons showing up with my dropdown menu ## Project structure",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EngDeven85/CIS2336-FA26-project-DevenEng.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/EngDeven85/CIS2336-FA26-project-DevenEng/issues"
+  },
+  "homepage": "https://github.com/EngDeven85/CIS2336-FA26-project-DevenEng#readme"
+}

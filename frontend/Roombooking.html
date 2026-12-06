@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Final:Website for Sugarland?</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
  </head>
  <body>
 
@@ -21,33 +22,35 @@
         <a href="FAQ.html">FAQ</a>
         <a class="active" href="Roombooking.html">Book a Room</a>
         <a href="Reference.html">Reference</a>
+        <a href="DeveloperContact.html">Developer Contact</a>
     </div>
     
 
           <main class="booking-main">
         <div class="booking-box">
             <h2>Reserve a Room</h2>
-              <form class="booking-form">
+              <form class="booking-form" method="post" action="/api/bookings">
                   <label for="guest-name">Name:</label>
                   <input id="guest-name" name="guest-name" type="text" placeholder="Enter your name">
 
                   <label for="phone-number">Phone Number:</label>
-                  <input id="phone-number" name="phone-number" type="tel" placeholder="Enter your phone number">
+                  <input id="phone-number" name="phone-number" type="tel" placeholder="123-456-7890" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a phone number in the format 123-456-7890" aria-describedby="phone-number-warning" required>
+                  <small id="phone-number-warning" class="field-warning" aria-live="polite"></small>
 
                   <label for="email-address">Email Address:</label>
                   <input id="email-address" name="email-address" type="email" placeholder="Enter your email address">
 
                   <label for="peoplesoft-id">PeopleSoft ID:</label>
-                  <input id="peoplesoft-id" name="peoplesoft-id" type="text" placeholder="Enter your PeopleSoft ID">
-
-                  <label for="room-type">What type of Room?</label>
-                  <select id="room-type" name="room-type">
-                      <option value="" selected disabled>Select a room type</option>
-                      <option value="esports">Esports</option>
-                      <option value="auditorium">Auditorium</option>
-                      <option value="classroom">Classroom</option>
-                      <option value="print-lab">Print lab</option>
+                  <input id="peoplesoft-id" name="peoplesoft-id" type="text" placeholder="Enter your PeopleSoft ID" pattern="[0-9]{7}" title="Enter exactly 7 digits" aria-describedby="peoplesoft-id-warning" required>
+                  <small id="peoplesoft-id-warning" class="field-warning" aria-live="polite"></small>
+                  <label for="room-id">Select a Room:</label>
+                  <select id="room-id" name="room-id" required>
+                      <option value="" selected disabled>Loading rooms...</option>
                   </select>
+                  <p id="room-count" class="availability-status" aria-live="polite">Loading room availability...</p>
+                  <button id="check-availability" type="button">Check Availability</button>
+                  <p id="availability-status" class="availability-status" aria-live="polite"></p>
+                  <button type="submit">Submit Reservation</button>
               </form>
         </div>
     </main>
