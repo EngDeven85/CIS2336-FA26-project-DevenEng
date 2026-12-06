@@ -1,5 +1,6 @@
 # UH Sugar Land Student Center Web App
-
+//
+I use ChatGPT to add a decortive Search bar. This search bar is non-functional and is only for display.
 ## Project structure
 
 ```text
